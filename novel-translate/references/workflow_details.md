@@ -4,7 +4,7 @@
 
 ## 1. OCR Preparation (`เตรียม OCR`)
 1. **Inspect first (read-only):**
-   `python "C:\Users\User\.gemini\config\skills\novel-translate\scripts\novel_tool.py" ocr-inspect --input "<path>"`
+   `python "<SKILL_DIR>/scripts/novel_tool.py" ocr-inspect --input "<path>"`
 2. **Ask before splitting:** Present file sizes, line counts, detected headings, and noise stats. Ask user whether to split (by headings, max KB e.g. 20–25 KB, or both) and confirm output folder (`raw/`).
 3. **3-step pipeline after confirmation:**
    - Pre-clean: `novel_tool.py ocr-preclean --input "<path>" --output "<staging_preclean>"`

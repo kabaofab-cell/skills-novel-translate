@@ -11,8 +11,9 @@ description: >-
 
 # Novel Translation Skill (1-Menu + 4-Command System)
 
-Tool root: `C:\Users\User\.gemini\config\skills\novel-translate`
-Script: `python "C:\Users\User\.gemini\config\skills\novel-translate\scripts\novel_tool.py"`
+Tool root (`<SKILL_DIR>`): **the folder that contains this `SKILL.md`** — resolve it from the path you used to open this file (e.g. `~/.gemini/config/skills/novel-translate` for global installs, or `<workspace>/.gemini/skills/novel-translate` for workspace installs). Never assume a fixed username/drive.
+Script: `python "<SKILL_DIR>/scripts/novel_tool.py"` (every `novel_tool.py` below means this).
+Workflows: call `run_workflow` with `ScriptPath="<SKILL_DIR>/scripts/<workflow>.py"`; `references/…` and `resources/…` are relative to `<SKILL_DIR>`.
 
 > **Core Rules**
 > 1. **Per-novel style:** Always inspect `โน๊ต.md`, `Glossary.md`, `Instruction*.md`, and existing `แปล/` to preserve that novel's exact punctuation markers and POV.

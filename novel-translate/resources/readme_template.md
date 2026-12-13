@@ -6,13 +6,13 @@
 
 ## 1. ลำดับไฟล์ที่ AI Agent ต้องอ่านทุกครั้งเมื่อเปิดโฟลเดอร์นี้
 
-1. **Global Skill & เครื่องมือกลาง:**
-   - กติกาและขั้นตอนทั้งหมด: `C:\Users\User\.gemini\config\skills\novel-translate\SKILL.md`
-   - เครื่องมือ Python CLI: `C:\Users\User\.gemini\config\skills\novel-translate\scripts\novel_tool.py`
-   - Workflow แปลขนาน: `C:\Users\User\.gemini\config\skills\novel-translate\scripts\translate_workflow.py`
-   - Workflow ซ่อม OCR ขนาน: `C:\Users\User\.gemini\config\skills\novel-translate\scripts\ocr_workflow.py`
-   - Workflow ซิงค์ Glossary ทั้งเรื่อง: `C:\Users\User\.gemini\config\skills\novel-translate\scripts\glossary_sync_workflow.py`
-   - Workflow Deep QC เกลาสำนวนพร้อมขาย: `C:\Users\User\.gemini\config\skills\novel-translate\scripts\deep_qc_workflow.py`
+1. **Global Skill & เครื่องมือกลาง:** (`<SKILL_DIR>` = โฟลเดอร์ที่ติดตั้ง skill `novel-translate` เช่น `~/.gemini/config/skills/novel-translate` หรือ `.gemini/skills/novel-translate` ใน workspace)
+   - กติกาและขั้นตอนทั้งหมด: `<SKILL_DIR>/SKILL.md`
+   - เครื่องมือ Python CLI: `<SKILL_DIR>/scripts/novel_tool.py`
+   - Workflow แปลขนาน: `<SKILL_DIR>/scripts/translate_workflow.py`
+   - Workflow ซ่อม OCR ขนาน: `<SKILL_DIR>/scripts/ocr_workflow.py`
+   - Workflow ซิงค์ Glossary ทั้งเรื่อง: `<SKILL_DIR>/scripts/glossary_sync_workflow.py`
+   - Workflow Deep QC เกลาสำนวนพร้อมขาย: `<SKILL_DIR>/scripts/deep_qc_workflow.py`
 2. **[โน๊ต.md](โน๊ต.md)** — เช็ค POV (บุรุษที่ 1 หรือ 3), โทนเรื่อง, **กฎเครื่องหมายเฉพาะของเรื่องนี้**, และตอนล่าสุดที่แปล/QC ถึงแล้ว
 3. **[Glossary.md](Glossary.md)** — ชื่อตัวละคร, สรรพนาม, องค์กร, สถานที่, ยศ/คำเรียก, ศัพท์ที่ตรึงไว้ และข้อห้าม (`[DO NOT]`)
 4. **[QC_log.md](QC_log.md)** — ประวัติการตรวจ QC และการแก้ไขรายตอน
@@ -42,7 +42,7 @@
 - วางไฟล์ลงใน `raw_ocr/` แล้วพิมพ์สั่ง:
   > **`เตรียม OCR raw_ocr`**
 - **สิ่งที่ AI ต้องทำ:**
-  1. รัน `python "C:\Users\User\.gemini\config\skills\novel-translate\scripts\novel_tool.py" ocr-inspect --input "raw_ocr"`
+  1. รัน `python "<SKILL_DIR>/scripts/novel_tool.py" ocr-inspect --input "raw_ocr"`
   2. **สรุปตารางขนาดไฟล์ (KB), จำนวนบรรทัด, หัวตอนที่เจอ และถามเจ้าของงานก่อนแบ่งเสมอ** (ห้ามตัดแบ่งไฟล์เองโดยไม่ถาม)
   3. หลังเจ้าของงานยืนยัน → รัน `ocr-preclean` (Python) → รัน `ocr_workflow.py` (ซ่อมคำเกาหลีเพี้ยนแบบขนาน) → รัน `split` ลง `raw/` (เฉพาะกรณีที่เจ้าของงานสั่งแบ่ง)
 
@@ -65,7 +65,7 @@
 - พิมพ์สั่ง:
   > **`QC 1-50`**
 - **สิ่งที่ AI ต้องทำ:**
-  1. รัน `python "C:\Users\User\.gemini\config\skills\novel-translate\scripts\novel_tool.py" qc --dir "." --chapters "1-50"`
+  1. รัน `python "<SKILL_DIR>/scripts/novel_tool.py" qc --dir "." --chapters "1-50"`
   2. สรุปปัญหาเป็นหมวดหมู่พร้อมคำแนะนำ แล้ว **รอเจ้าของงานยืนยันก่อนแก้ไฟล์จริง**
   3. บันทึกผลการตรวจลง `QC_log.md` และอัปเดต `โน๊ต.md`
 
@@ -89,7 +89,7 @@
 - พิมพ์สั่ง:
   > **`จัดหน้าทั้งหมด`** *(หรือ **`จัดหน้า 1-50`**)*
 - **สิ่งที่ AI ต้องทำ:**
-  1. รัน `python "C:\Users\User\.gemini\config\skills\novel-translate\scripts\novel_tool.py" format --dir "." --spaces 8` *(เพิ่ม `--chapters "1-50"` ถ้าระบุช่วงตอน)*
+  1. รัน `python "<SKILL_DIR>/scripts/novel_tool.py" format --dir "." --spaces 8` *(เพิ่ม `--chapters "1-50"` ถ้าระบุช่วงตอน)*
   2. ย่อหน้าบรรทัดเนื้อหาทุกประเภท (บทบรรยาย, `“...”`, `‘...’`, `[...]`) ด้วยวรรค **8 เคาะ** ทับไฟล์ใน `แปล/` แบบ **idempotent** โดยคงหัวตอน (`บทนำ`, `ตอนที่ X`), เส้นคั่นฉาก (`***`, `---`, `===`, `■`) และบรรทัดว่างไว้ชิดซ้าย
   3. รายงานจำนวนไฟล์ที่จัดหน้าและไฟล์ที่เปลี่ยนแปลงจริง (และรันซ้ำตรวจสอบได้ว่าไม่มีการย่อหน้าเบิ้ล)
 

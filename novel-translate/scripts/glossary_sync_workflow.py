@@ -7,11 +7,25 @@ import subprocess
 import sys
 from pathlib import Path
 
-SKILL_ROOT = (
-    Path(__file__).resolve().parent.parent
-    if "__file__" in globals()
-    else Path.home() / ".gemini" / "config" / "skills" / "novel-translate"
-)
+def _find_skill_root() -> Path:
+    """Locate the novel-translate skill folder on any machine / install location."""
+    if "__file__" in globals():
+        return Path(__file__).resolve().parent.parent
+    env = os.environ.get("NOVEL_TRANSLATE_ROOT")
+    candidates = [Path(env)] if env else []
+    cwd = Path.cwd()
+    for base in (cwd, *cwd.parents):
+        candidates.append(base / ".gemini" / "skills" / "novel-translate")
+        candidates.append(base / ".agents" / "skills" / "novel-translate")
+    candidates.append(Path.home() / ".gemini" / "config" / "skills" / "novel-translate")
+    candidates.append(Path.home() / ".gemini" / "skills" / "novel-translate")
+    for c in candidates:
+        if (c / "SKILL.md").is_file():
+            return c
+    return candidates[-2]
+
+
+SKILL_ROOT = _find_skill_root()
 DEFAULT_TOOL = SKILL_ROOT / "scripts" / "novel_tool.py"
 INVISIBLE_RE = re.compile(r"[\u2060\u2063\u200b\u200c\u200d\ufeff\u200e\u200f]")
 
